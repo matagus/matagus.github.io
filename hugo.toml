@@ -1,0 +1,4 @@
+baseURL = 'https://matagus.github.io/'
+locale = 'en-us'
+title = 'matagus'
+theme = 'ananke'
