@@ -1,4 +1,19 @@
 baseURL = 'https://matagus.github.io/'
 locale = 'en-us'
 title = 'matagus'
-theme = 'ananke'
+theme = 'mksite'
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+# The home page also writes /index.json, which the search box reads.
+[outputs]
+  home = ['HTML', 'JSON']
+
+[params]
+  description = 'My projects, research and writing.'
+  owner = 'matagus'
+  search = true
+  paletteSwitcher = true
+
+  [[params.social]]
+    name = 'GitHub'
+    url = 'https://github.com/matagus'

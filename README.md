@@ -1,10 +1,10 @@
 # matagus.github.io
 
-Personal site built with [Hugo](https://gohugo.io/) and the default [Ananke](https://github.com/gohugo-ananke/ananke) theme. Live at https://matagus.github.io/.
+Personal site built with [Hugo](https://gohugo.io/) and the [mksite](https://github.com/conanzhangtech/mksite) theme (portfolio, research, articles). Live at https://matagus.github.io/.
 
 ## Run locally
 
-Install Hugo and Git, then:
+Install Hugo (0.146+) and Git, then:
 
 ```sh
 brew install hugo   # macOS; other platforms: gohugo.io
@@ -13,7 +13,7 @@ cd matagus.github.io
 hugo server -D
 ```
 
-Open http://localhost:1313. If `themes/ananke` is empty, run `git submodule update --init --recursive`.
+Open http://localhost:1313. If `themes/mksite` is empty, run `git submodule update --init --recursive`.
 
 ## Publish online
 
@@ -23,9 +23,9 @@ One-time setup (already done): repository Settings → Pages → Source: **GitHu
 
 ## Maintain
 
-- Add a post: `hugo new content posts/my-post.md`, write it, set `draft = false`, commit, push.
+- Add content: `hugo new projects/my-app`, `hugo new research/my-paper`, or `hugo new articles/my-post`; edit the new folder's `index.md`, set `draft = false`, commit, push.
+- Homepage text: `content/_index.md`. Site settings: `hugo.toml`.
 - Update Hugo locally: `brew upgrade hugo`. CI always uses the latest release.
-- Update the theme: `git submodule update --remote themes/ananke`, then commit and push.
-- Site settings live in `hugo.toml`. Keep it minimal.
+- Update the theme: `git submodule update --remote themes/mksite`, then commit and push.
 
-The old blog (posts, images, hugo-ink theme) is preserved in Git history before this reset.
+The old blog (posts, images, hugo-ink theme) is preserved in Git history.
