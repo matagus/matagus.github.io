@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="container section">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-lede">Articles grouped into series, in reading order.</p>
+  {{- if .Pages }}
+  <ul class="cards">
+    {{- range .Pages.ByTitle }}
+    <li class="card"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}part{{ else }}parts{{ end }}</p></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>No series yet.</p>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="container section">
+  <p class="crumbs"><a href="{{ "series/" | relURL }}">Series</a></p>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-lede">{{ len .Pages }} {{ if eq (len .Pages) 1 }}part{{ else }}parts{{ end }}, in reading order.</p>
+  <ul class="cards">
+    {{- range $k, $p := .Pages.ByParam "series_order" }}
+    <li class="card"><h3><a href="{{ $p.RelPermalink }}">Part {{ add $k 1 }}: {{ $p.Title }}</a></h3><p>{{ $p.Description }}</p></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

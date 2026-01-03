@@ -2,7 +2,7 @@ baseURL = 'https://matagus.github.io/'
 locale = 'en-us'
 title = 'matagus'
 theme = 'mksite'
-disableKinds = ['taxonomy', 'term', 'RSS']
+disableKinds = ['RSS']
 
 # Explicit menu: hides Research from the nav.
 [[menus.main]]
@@ -13,6 +13,14 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   name = 'Projects'
   url = '/projects/'
   weight = 2
+[[menus.main]]
+  name = 'Series'
+  url = '/series/'
+  weight = 3
+
+# Groups articles into series; see layouts/_partials/series-nav.html.
+[taxonomies]
+  series = 'series'
 
 # The home page also writes /index.json, which the search box reads.
 [outputs]

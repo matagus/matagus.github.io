@@ -1,6 +1,6 @@
 # matagus.github.io
 
-Personal site built with [Hugo](https://gohugo.io/) and the [mksite](https://github.com/conanzhangtech/mksite) theme (portfolio, research, articles). Live at https://matagus.github.io/.
+Personal site built with [Hugo](https://gohugo.io/) and the [mksite](https://github.com/conanzhangtech/mksite) theme. Live at https://matagus.github.io/.
 
 ## Run locally
 
@@ -23,9 +23,19 @@ One-time setup (already done): repository Settings → Pages → Source: **GitHu
 
 ## Maintain
 
-- Add content: `hugo new projects/my-app`, `hugo new research/my-paper`, or `hugo new articles/my-post`; edit the new folder's `index.md`, set `draft = false`, commit, push.
 - Homepage text: `content/_index.md`. Site settings: `hugo.toml`.
 - Update Hugo locally: `brew upgrade hugo`. CI always uses the latest release.
 - Update the theme: `git submodule update --remote themes/mksite`, then commit and push.
 
-The old blog (posts, images, hugo-ink theme) is preserved in Git history.
+The old blog remains in Git history.
+
+## Content types
+
+- **Projects** — `hugo new projects/my-app`: cards with a cover picture, facts and links.
+- **Research** — `hugo new research/my-paper`: drop in a `.pdf` for the built-in reader and citation box.
+- **Articles** — `hugo new articles/my-post`: reading time and thumbnails.
+- **Series** — add `series: ["Name"]` and `series_order: 1` to articles. Readers get "Part X of Y", prev/next links and a `/series/` page.
+- **Résumé** — a `content/resume/_index.md` page; prints to A4/PDF.
+- **Docs/portfolio** — see the [theme guide](https://docs.open.czt.sh/mksite/).
+
+Each command creates a folder with an `index.md` to edit. Set `draft = false` when ready, then commit and push.
