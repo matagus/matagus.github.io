@@ -4,6 +4,16 @@ title = 'matagus'
 theme = 'mksite'
 disableKinds = ['taxonomy', 'term', 'RSS']
 
+# Explicit menu: hides Research from the nav.
+[[menus.main]]
+  name = 'Articles'
+  url = '/articles/'
+  weight = 1
+[[menus.main]]
+  name = 'Projects'
+  url = '/projects/'
+  weight = 2
+
 # The home page also writes /index.json, which the search box reads.
 [outputs]
   home = ['HTML', 'JSON']
