@@ -1,7 +1,3 @@
-{{- $projects := where site.RegularPages "Section" "projects" -}}
-{{- $featured := where $projects "Params.featured" true -}}
-{{- if lt (len $featured) 3 }}{{ $featured = $projects.ByDate.Reverse }}{{ end -}}
-{{- $articles := (where site.RegularPages "Section" "articles").ByDate.Reverse -}}
 <div class="container pf-hero">
   <div>
     {{- with .Params.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
@@ -14,15 +10,5 @@
   </div>
   {{- with .Params.art }}<img class="pf-hero-art" src="{{ . | relURL }}" alt="" width="640" height="560">{{ end }}
 </div>
-
-<section class="container pf-section" aria-labelledby="h-projects">
-  <div class="pf-head"><h2 id="h-projects">Projects</h2><a href="{{ "projects/" | relURL }}">All projects{{ partial "icon.html" "arrow-right" }}</a></div>
-  <ul class="pgrid">{{ range first 3 $featured }}{{ partial "project-card.html" . }}{{ end }}</ul>
-</section>
-
-<section class="container pf-section" aria-labelledby="h-articles">
-  <div class="pf-head"><h2 id="h-articles">Writing</h2><a href="{{ "articles/" | relURL }}">All articles{{ partial "icon.html" "arrow-right" }}</a></div>
-  <ul class="rows-list">{{ range first 3 $articles }}{{ partial "article-row.html" . }}{{ end }}</ul>
-</section>
 
 {{- with .Content }}<div class="container pf-section"><div class="prose">{{ . }}</div></div>{{ end }}
