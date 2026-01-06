@@ -12,11 +12,11 @@ disableKinds = ['RSS']
 [[menus.main]]
   name = 'Projects'
   url = '/projects/'
-  weight = 2
+  weight = 3
 [[menus.main]]
   name = 'Series'
   url = '/series/'
-  weight = 3
+  weight = 2
 
 # Groups articles into series; see layouts/_partials/series-nav.html.
 [taxonomies]
