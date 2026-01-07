@@ -36,6 +36,7 @@ The old blog remains in Git history.
 - **Articles** — `hugo new articles/my-post`: reading time and thumbnails.
 - **Series** — add `series: ["Name"]` and `series_order: 1` to articles. Readers get "Part X of Y", prev/next links and a `/series/` page.
 - **Quotes** — `hugo new quotes/author-name`: the quote goes in the body; set `author`, `source_url`, `source_title`.
+- **Links** — `hugo new links/thing`: set `link_url`; the body is your commentary.
 - **Résumé** — a `content/resume/_index.md` page; prints to A4/PDF.
 - **Docs/portfolio** — see the [theme guide](https://docs.open.czt.sh/mksite/).
 
