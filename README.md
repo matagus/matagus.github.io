@@ -41,4 +41,4 @@ The old blog remains in Git history.
 - **Résumé** — a `content/resume/_index.md` page; prints to A4/PDF.
 - **Docs/portfolio** — see the [theme guide](https://docs.open.czt.sh/mksite/).
 
-Each command creates a folder with an `index.md` to edit. Set `draft = false` when ready, then commit and push.
+Each command creates a folder with an `index.md` to edit. Set `draft = false` when ready, then commit and push. Tags on any post link to browsable `/tags/` pages.

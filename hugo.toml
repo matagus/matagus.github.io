@@ -33,6 +33,7 @@ disableKinds = ['RSS']
 # Groups articles into series; see layouts/_partials/series-nav.html.
 [taxonomies]
   series = 'series'
+  tag = 'tags'
 
 # The home page also writes /index.json, which the search box reads.
 [outputs]

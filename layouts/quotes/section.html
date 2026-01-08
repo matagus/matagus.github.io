@@ -6,6 +6,7 @@
   <div class="callout">
     <div class="prose"><blockquote>{{ .Content }}</blockquote></div>
     <p class="meta">&mdash; {{ .Params.author | default "Unknown" }}{{ with .Params.source_title }}, {{ . }}{{ end }} &middot; <a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a></p>
+    {{ partial "tags.html" . }}
   </div>
   {{- end }}
   {{- if not .Pages }}<p>No quotes yet.</p>{{ end }}

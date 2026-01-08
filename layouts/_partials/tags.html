@@ -1,0 +1,3 @@
+{{- with .Params.tags -}}
+<ul class="chips">{{ range . }}<li><a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>{{ end }}</ul>
+{{- end -}}

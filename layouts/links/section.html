@@ -7,7 +7,7 @@
     <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a></h3>
     <div class="prose">{{ .Content }}</div>
     <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a></p>
-    {{- with .Params.tags }}<ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{ partial "tags.html" . }}
   </article>
   {{- end }}
   {{- if not .Pages }}<p>No links yet.</p>{{ end }}
