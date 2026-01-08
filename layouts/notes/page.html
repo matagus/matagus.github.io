@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="container pf-article">
+  <p class="crumbs"><a href="{{ "notes/" | relURL }}">Notes</a></p>
+  <h1>{{ .Title | default (.Date.Format "2 January 2006") }}</h1>
+  <p class="meta icons"><span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "2 January 2006, 15:04" }}</span></p>
+  <div class="prose">{{ .Content }}</div>
+  {{- with .Params.tags }}<p class="label">Tags</p><ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+</article>
+{{ end }}

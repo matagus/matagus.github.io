@@ -22,6 +22,10 @@ disableKinds = ['RSS']
   url = '/links/'
   weight = 5
 [[menus.main]]
+  name = 'Notes'
+  url = '/notes/'
+  weight = 7
+[[menus.main]]
   name = 'Series'
   url = '/series/'
   weight = 2

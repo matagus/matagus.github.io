@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="container section">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+  {{- range .Pages.ByDate.Reverse }}
+  <article class="callout">
+    <div class="prose">{{ .Content }}</div>
+    <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006, 15:04" }}</a></p>
+    {{- with .Params.tags }}<ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  </article>
+  {{- end }}
+  {{- if not .Pages }}<p>No notes yet.</p>{{ end }}
+</div>
+{{ end }}
