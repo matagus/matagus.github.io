@@ -38,6 +38,7 @@ The old blog remains in Git history.
 - **Quotes** — `hugo new quotes/author-name`: the quote goes in the body; set `author`, `source_url`, `source_title`.
 - **Links** — `hugo new links/thing`: set `link_url`; the body is your commentary.
 - **Notes** — `hugo new notes/quick-update`: short, untitled updates.
+- **Releases** — `hugo new releases/my-project-1-0`: set `project`, `version`, `release_url`; links to the matching Project entry when one exists.
 - **Résumé** — a `content/resume/_index.md` page; prints to A4/PDF.
 - **Docs/portfolio** — see the [theme guide](https://docs.open.czt.sh/mksite/).
 

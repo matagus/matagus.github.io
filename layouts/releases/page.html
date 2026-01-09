@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="container pf-article">
+  <p class="crumbs"><a href="{{ "releases/" | relURL }}">Releases</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="meta icons">
+    {{- with .Params.version }}<span>{{ partial "icon.html" "tag" }}{{ . }}</span>{{ end }}
+    <span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "2 January 2006" }}</span>
+    {{- with .Params.project }}{{ $p := site.GetPage (printf "/projects/%s" (. | urlize)) }}{{ with $p }}<span>{{ partial "icon.html" "folder" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ else }}<span>{{ partial "icon.html" "folder" }}{{ . }}</span>{{ end }}{{ end }}
+  </p>
+  {{- with .Params.release_url }}<p><a class="btn sm" href="{{ . }}">{{ partial "icon.html" "external-link" }} Release on GitHub</a></p>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{- with .Params.tags }}<p class="label">Tags</p>{{ partial "tags.html" $ }}{{ end }}
+</article>
+{{ end }}
