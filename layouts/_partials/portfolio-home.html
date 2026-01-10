@@ -11,4 +11,36 @@
   {{- with .Params.art }}<img class="pf-hero-art" src="{{ . | relURL }}" alt="" width="640" height="560">{{ end }}
 </div>
 
+{{- $types := slice "articles" "links" "quotes" "notes" "releases" -}}
+{{- $recent := where site.RegularPages "Section" "in" $types -}}
+<section class="container pf-section" aria-labelledby="h-recent">
+  <div class="pf-head"><h2 id="h-recent">Recent</h2></div>
+  {{- if $recent }}
+  <ul class="rows-list">
+    {{- range first 12 $recent.ByDate.Reverse }}
+    <li class="rrow">
+      <span class="when"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a><br><small>{{ .Section | singularize | title }}</small></span>
+      <div>
+        {{- if eq .Section "quotes" }}
+        <p class="abs">&ldquo;{{ .Content | plainify | truncate 160 }}&rdquo; &mdash; {{ .Params.author | default "Unknown" }}</p>
+        {{- else if eq .Section "links" }}
+        <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a></h3>
+        <p class="abs">{{ .Content | plainify | truncate 160 }}</p>
+        {{- else if eq .Section "notes" }}
+        <p class="abs">{{ .Content | plainify | truncate 200 }}</p>
+        {{- else }}
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="abs">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
+        {{- end }}
+        {{- if eq .Section "releases" }}{{ with .Params.version }}<p class="meta">Version {{ . }}</p>{{ end }}{{ end }}
+      </div>
+      <span></span>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>Nothing published yet.</p>
+  {{- end }}
+</section>
+
 {{- with .Content }}<div class="container pf-section"><div class="prose">{{ . }}</div></div>{{ end }}
