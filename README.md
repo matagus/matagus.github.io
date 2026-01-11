@@ -21,6 +21,8 @@ Push to `master`. The workflow in `.github/workflows/hugo.yml` builds with the l
 
 One-time setup (already done): repository Settings → Pages → Source: **GitHub Actions**.
 
+Feeds: `/index.xml` covers everything, each section has its own; sitemap at `/sitemap.xml`.
+
 ## Maintain
 
 - Homepage text: `content/_index.md`. Site settings: `hugo.toml`.

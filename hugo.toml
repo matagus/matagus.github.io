@@ -2,7 +2,7 @@ baseURL = 'https://matagus.github.io/'
 locale = 'en-us'
 title = 'matagus'
 theme = 'mksite'
-disableKinds = ['RSS']
+enableRobotsTXT = true
 
 # Explicit menu: hides Research from the nav.
 [[menus.main]]
@@ -39,9 +39,13 @@ disableKinds = ['RSS']
   series = 'series'
   tag = 'tags'
 
-# The home page also writes /index.json, which the search box reads.
+# The home page also writes /index.json (search) and /index.xml (RSS).
 [outputs]
-  home = ['HTML', 'JSON']
+  home = ['HTML', 'JSON', 'RSS']
+
+[sitemap]
+  changefreq = 'weekly'
+  priority = 0.5
 
 [params]
   description = 'My projects, research and writing.'

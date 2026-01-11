@@ -1,3 +1,8 @@
+{{- range .AlternativeOutputFormats }}
+{{- if eq .MediaType.Type "application/rss+xml" }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- end }}
 <style>
   /* Tighten the gap between the hero (social icons) and the Recent section. */
   .pf-hero { padding-bottom: 8px; }
