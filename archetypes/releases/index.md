@@ -7,4 +7,8 @@ release_url: ""    # e.g. https://github.com/you/repo/releases/tag/v1.0.0
 tags: []
 draft: true
 ---
+<!-- Keep it brief, like https://simonwillison.net/elsewhere/ : one or two
+sentences for a small release; a short paragraph plus a few bullets or a
+one-line code example for a bigger one. Scale the body with the number of
+changes, highlight what matters to users, link PRs/docs inline, no headings. -->
 What changed in this release.
