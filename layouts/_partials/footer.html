@@ -5,13 +5,13 @@
     <div>
       <p class="about-line">{{ $f.headline | default site.Title }}</p>
       {{- with $f.text }}<p class="about-text">{{ . }}</p>{{ end }}
-      {{- with $f.cta }}<a class="btn sm" href="{{ .url }}">{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .label }}</a>{{ end }}
+      {{- with $f.cta }}<a class="btn sm" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .label }}</a>{{ end }}
       {{ partial "social.html" (dict "class" "foot-social") }}
     </div>
     {{- range $f.columns }}
     <nav aria-label="{{ .title }}">
       <h2>{{ .title }}</h2>
-      <ul>{{ range .links }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>
+      <ul>{{ range .links }}<li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a></li>{{ end }}</ul>
     </nav>
     {{- end }}
   </div>
@@ -22,7 +22,7 @@
       {{- range slice "jade" "clay" "sea" "ink" }}<button type="button" data-palette-set="{{ . }}" aria-label="{{ . | title }} palette" aria-pressed="false"></button>{{ end }}
     </span>
     {{- end }}
-    <span class="credit">Built with <a href="https://gohugo.io/">Hugo</a> and the <a href="https://github.com/conanzhangtech/mksite">mksite</a> theme</span>
+    <span class="credit">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> and the <a href="https://github.com/conanzhangtech/mksite" target="_blank" rel="noopener noreferrer">mksite</a> theme</span>
   </div></div>
   {{- else }}
   <div class="container footer-inner">
@@ -30,11 +30,11 @@
       <p>&copy; {{ now.Year }} {{ site.Params.owner | default site.Title }}{{ with site.Params.licence }}. {{ . }}{{ end }}</p>
       {{- with site.Menus.footer }}
       <ul>
-        {{- range . }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+        {{- range . }}<li><a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a></li>{{ end }}
       </ul>
       {{- end }}
     </div>
-    <p class="credit">Built with <a href="https://gohugo.io/">Hugo</a> and the <a href="https://github.com/conanzhangtech/mksite">mksite</a> theme</p>
+    <p class="credit">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> and the <a href="https://github.com/conanzhangtech/mksite" target="_blank" rel="noopener noreferrer">mksite</a> theme</p>
   </div>
   {{- end }}
 </footer>
