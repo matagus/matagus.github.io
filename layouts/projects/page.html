@@ -8,7 +8,7 @@
     <div><dt>Year</dt><dd>{{ .Params.year | default (.Date.Format "2006") }}</dd></div>
     {{- with .Params.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
     {{- with .Params.stack }}<div><dt>Built with</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-    {{- with .Params.links }}<div><dt>Links</dt><dd>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.label }}{{ partial "icon.html" "external-link" }}</a>{{ end }}</dd></div>{{ end }}
+    {{- with .Params.links }}<div><dt>Links</dt><dd>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}"{{ if or (hasPrefix $l.url "http://") (hasPrefix $l.url "https://") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $l.label }}{{ partial "icon.html" "external-link" }}</a>{{ end }}</dd></div>{{ end }}
   </dl>
   {{- $img := .Resources.GetMatch "cover.*" }}
   {{- if $img }}<figure class="hero-cover">{{ partial "cover.html" (dict "page" . "w" 1280 "h" 640) }}</figure>{{ end }}

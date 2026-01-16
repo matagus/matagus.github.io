@@ -1,0 +1,2 @@
+{{- /* External links open in a new tab; internal links stay in place. */ -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if or (hasPrefix .Destination "http://") (hasPrefix .Destination "https://") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
