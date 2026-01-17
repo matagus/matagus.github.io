@@ -19,7 +19,7 @@
   <ul class="rows-list">
     {{- range first 12 $recent.ByDate.Reverse }}
     <li class="rrow">
-      <span class="when"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a><br><small>{{ .Section | singularize | title }}</small></span>
+      <span class="when"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a><br><small class="kind-{{ .Section | singularize }}">{{ .Section | singularize }}</small></span>
       <div>
         {{- if eq .Section "quotes" }}
         <p class="abs">&ldquo;{{ .Content | plainify | truncate 160 }}&rdquo; &mdash; {{ .Params.author | default "Unknown" }}</p>

@@ -9,4 +9,26 @@
   .pf-section { padding-top: 16px; }
   /* Project sidebar: releases list — version link with a faint date. */
   .pf-layout .aside .release-list small { color: var(--faint); margin-left: 6px; font-weight: 400; }
+  /* Recent list: lowercase content-type labels, one color per type. */
+  :root {
+    --kind-article: #0b6b52;
+    --kind-link: #1f4fd8;
+    --kind-quote: #b03f1d;
+    --kind-note: #9a6700;
+    --kind-release: #6e40c9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-scheme="light"]) {
+      --kind-article: #4cc9a1;
+      --kind-link: #7f9cff;
+      --kind-quote: #f08a62;
+      --kind-note: #e3b341;
+      --kind-release: #bc8cff;
+    }
+  }
+  .rrow .when .kind-article { color: var(--kind-article); }
+  .rrow .when .kind-link { color: var(--kind-link); }
+  .rrow .when .kind-quote { color: var(--kind-quote); }
+  .rrow .when .kind-note { color: var(--kind-note); }
+  .rrow .when .kind-release { color: var(--kind-release); }
 </style>
