@@ -16,6 +16,7 @@
     <div class="prose">{{ .Content }}{{ partial "related.html" . }}</div>
     <aside class="aside" aria-label="On this page">
       {{- if gt (len .TableOfContents) 80 }}<p class="label">On this page</p>{{ .TableOfContents }}{{ end }}
+      {{- partial "project-releases.html" . }}
       {{- with .Params.tags }}<p class="label">Tags</p>{{ partial "tags.html" $ }}{{ end }}
     </aside>
   </div>

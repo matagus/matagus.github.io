@@ -1,0 +1,16 @@
+{{- /* Releases whose "project" param points at this project page, newest first. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $mine := slice -}}
+{{- range where site.RegularPages "Section" "releases" -}}
+  {{- if eq (.Params.project | default "" | urlize) $slug -}}
+    {{- $mine = $mine | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- with $mine -}}
+<p class="label">Releases</p>
+<ul class="release-list">
+  {{- range sort . "Date" "desc" }}
+  <li><a href="{{ .RelPermalink }}">{{ .Params.version | default .Title }}<small>{{ .Date.Format "Jan 2006" }}</small></a></li>
+  {{- end }}
+</ul>
+{{- end -}}
