@@ -31,4 +31,8 @@
   .rrow .when .kind-quote { color: var(--kind-quote); }
   .rrow .when .kind-note { color: var(--kind-note); }
   .rrow .when .kind-release { color: var(--kind-release); }
+  /* Recent list: releases show a project kicker and a monospace version chip. */
+  .rrow .rel-project { margin: 0 0 2px; color: var(--faint); font-size: 0.85rem; font-weight: 650; letter-spacing: 0.02em; }
+  .rrow h3 .chip { display: inline-block; vertical-align: middle; font: 600 0.85em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--dim); }
+  .rrow h3 a:hover .chip { color: var(--accent); border-color: var(--accent); }
 </style>

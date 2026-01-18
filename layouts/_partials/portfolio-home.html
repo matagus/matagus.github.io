@@ -28,11 +28,17 @@
         <p class="abs">{{ .Content | plainify | truncate 160 }}</p>
         {{- else if eq .Section "notes" }}
         <p class="abs">{{ .Content | plainify | truncate 200 }}</p>
+        {{- else if eq .Section "releases" }}
+        {{- $version := .Params.version | default "" }}
+        {{- $rest := strings.TrimPrefix (.Params.project | default "") .Title | strings.TrimSpace }}
+        {{- $rest = strings.TrimPrefix $version $rest | strings.TrimSpace }}
+        {{- with .Params.project }}<p class="rel-project">{{ . }}</p>{{ end }}
+        <h3><a href="{{ .RelPermalink }}">{{ with $version }}<span class="chip">{{ . }}</span>{{ end }}{{ with $rest }} {{ . }}{{ end }}</a></h3>
+        <p class="abs">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
         {{- else }}
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p class="abs">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
         {{- end }}
-        {{- if eq .Section "releases" }}{{ with .Params.version }}<p class="meta">Version {{ . }}</p>{{ end }}{{ end }}
       </div>
       <span></span>
     </li>
