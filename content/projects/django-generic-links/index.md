@@ -14,7 +14,7 @@ links:
   - label: PyPI
     url: https://pypi.org/project/django-generic-links
   - label: Docs
-    url: https://matagus.github.io/django-generic-links/
+    url: https://matagus.dev/django-generic-links/
 draft: false
 ---
 

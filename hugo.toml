@@ -1,4 +1,4 @@
-baseURL = 'https://matagus.github.io/'
+baseURL = 'https://matagus.dev/'
 locale = 'en-us'
 title = 'matagus'
 theme = 'mksite'

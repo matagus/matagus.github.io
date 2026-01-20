@@ -12,7 +12,7 @@ draft: false
 0.13.0 adds Django 6.0 support and raises the floor to Python 3.12,
 dropping 3.10 and 3.11
 ([#57](https://github.com/matagus/django-generic-links/pull/57)). The
-docs are now [published on GitHub Pages](https://matagus.github.io/django-generic-links/)
+docs are now [published on GitHub Pages](https://matagus.dev/django-generic-links/)
 via a GitHub Action
 ([#53](https://github.com/matagus/django-generic-links/pull/53)), and
 CONTRIBUTING reflects the new version requirements

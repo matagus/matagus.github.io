@@ -1,6 +1,6 @@
 # matagus.github.io
 
-Personal site built with [Hugo](https://gohugo.io/) and the [mksite](https://github.com/conanzhangtech/mksite) theme. Live at https://matagus.github.io/.
+Personal site built with [Hugo](https://gohugo.io/) and the [mksite](https://github.com/conanzhangtech/mksite) theme. Live at https://matagus.dev/.
 
 ## Run locally
 
@@ -17,9 +17,9 @@ Open http://localhost:1313. If `themes/mksite` is empty, run `git submodule upda
 
 ## Publish online
 
-Push to `master`. The workflow in `.github/workflows/hugo.yml` builds with the latest Hugo and deploys to GitHub Pages automatically. Deploys show up in the Actions tab.
+Push to `main`. The workflow in `.github/workflows/hugo.yml` builds with the latest Hugo and deploys to GitHub Pages automatically. Deploys show up in the Actions tab.
 
-One-time setup (already done): repository Settings → Pages → Source: **GitHub Actions**.
+One-time setup (already done): repository Settings → Pages → Source: **GitHub Actions**, custom domain `matagus.dev` (kept in `static/CNAME`).
 
 Feeds: `/index.xml` covers everything, each section has its own; sitemap at `/sitemap.xml`.
 

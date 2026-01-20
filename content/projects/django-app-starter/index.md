@@ -14,7 +14,7 @@ links:
   - label: GitHub
     url: https://github.com/matagus/django-app-starter
   - label: Docs
-    url: https://matagus.github.io/django-app-starter/
+    url: https://matagus.dev/django-app-starter/
 draft: false
 ---
 
