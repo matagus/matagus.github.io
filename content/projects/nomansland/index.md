@@ -6,7 +6,7 @@ year: 2026
 status: Experimental
 role: "Author"
 stack: [Rust, clap, Pi, gh-aw, GitHub Actions]
-tags: [rust, ai, agents, llm, pi, github-actions, automation, ci, experimentation]
+tags: [ai, agents, llm, pi, orchestration, agentic-workflows, skills, gh-aw]
 featured: true
 related:
   - projects/ai2kindle

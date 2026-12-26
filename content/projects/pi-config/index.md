@@ -6,7 +6,7 @@ year: 2026
 status: In use
 role: "Author"
 stack: [Pi, TypeScript, LiteLLM, Langfuse]
-tags: [ai, agents, llm, pi, developer-tools, dotfiles, orchestration, litellm, langfuse]
+tags: [ai, agents, llm, pi, orchestration, litellm, langfuse, qwen]
 featured: true
 related:
   - projects/nomansland
