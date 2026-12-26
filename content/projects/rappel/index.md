@@ -6,7 +6,7 @@ year: 2026
 status: Maintained
 role: "Author and maintainer"
 stack: [Rust, GTK4, libadwaita]
-tags: [rust, gtk, ai, coding-agents, llm, claude-code, codex, pi, desktop-app]
+tags: [rust, gtk, desktop-app, ai, coding-agents, llm, claude-code, codex, pi, developer-tools]
 featured: true
 links:
   - label: GitHub
