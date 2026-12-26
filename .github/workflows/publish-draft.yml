@@ -1,0 +1,104 @@
+name: Publish oldest draft
+
+# Publishes exactly one draft per day: the cron fires once daily, and the
+# guard step refuses to publish a second entry on the same UTC day even if
+# the workflow is re-run manually via workflow_dispatch.
+on:
+  schedule:
+    - cron: "0 12 * * *" # daily at 12:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit + push the un-drafted entry
+  actions: write # dispatch the Pages deploy afterwards
+
+concurrency:
+  group: publish-draft
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history so the daily guard can see today's commits
+
+      - name: Skip if a draft was already published today (UTC)
+        id: guard
+        run: |
+          if git log --since="00:00:00" --grep='\[auto-publish\]' --format=%H | grep -q .; then
+            echo "A draft was already published today; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Remove draft flag from the oldest entry
+        id: pick
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          python3 - <<'EOF'
+          import os, pathlib, re
+          from datetime import datetime, timezone
+
+          def parse_date(s):
+              dt = datetime.fromisoformat(s.strip().strip('"\'').replace("Z", "+00:00"))
+              return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+          best = None
+          for p in sorted(pathlib.Path("content").rglob("*.md")):
+              text = p.read_text(encoding="utf-8")
+              if not text.startswith("---"):
+                  continue
+              if not re.search(r"^draft:\s*true\s*$", text, re.M):
+                  continue
+              m = re.search(r"^date:\s*(.+)$", text, re.M)
+              if not m:
+                  print(f"::warning::Skipping {p}: no date in front matter")
+                  continue
+              try:
+                  d = parse_date(m.group(1))
+              except ValueError:
+                  print(f"::warning::Skipping {p}: unparseable date {m.group(1)!r}")
+                  continue
+              if best is None or d < best[0]:
+                  best = (d, p, text)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              if best is None:
+                  print("No drafts left to publish.")
+                  out.write("found=false\n")
+              else:
+                  d, p, text = best
+                  new = re.sub(r"^draft:\s*true\s*$\n?", "", text, count=1, flags=re.M)
+                  p.write_text(new, encoding="utf-8")
+                  t = re.search(r"^title:\s*(.+)$", text, re.M)
+                  title = t.group(1).strip().strip("\"'") if t else p.name
+                  print(f"Publishing {p} (date {d.isoformat()}): {title}")
+                  out.write("found=true\n")
+                  out.write(f"path={p}\n")
+                  out.write(f"title={title}\n")
+          EOF
+
+      - name: Commit and push
+        id: commit
+        if: steps.pick.outputs.found == 'true'
+        env:
+          FILE: ${{ steps.pick.outputs.path }}
+          TITLE: ${{ steps.pick.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE"
+          git commit -m "Publish draft: $TITLE [auto-publish]"
+          git push
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
+      # Pages deploy must be dispatched explicitly.
+      - name: Trigger Pages deploy
+        if: steps.commit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run hugo.yml --ref main
