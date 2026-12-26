@@ -10,6 +10,10 @@
 {{- range $items }}
 {{- $u := urls.Parse .url }}
 {{- $display := printf "%s%s" $u.Host (strings.TrimSuffix "/" $u.Path) }}
+{{- /* YouTube watch URLs: the ?v= id is the identity of the link, not noise — keep it. */}}
+{{- if and (in (slice "youtube.com" "www.youtube.com") $u.Host) (eq $u.Path "/watch") }}
+{{- with $u.Query.Get "v" }}{{ $display = printf "%s?v=%s" $display . }}{{ end }}
+{{- end }}
 {{- $out = $out | append (merge . (dict "display" $display)) }}
 {{- end }}
 {{- return $out }}
