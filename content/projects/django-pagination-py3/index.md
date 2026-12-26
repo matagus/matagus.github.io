@@ -15,7 +15,6 @@ links:
     url: https://github.com/matagus/django-pagination-py3
   - label: PyPI
     url: https://pypi.org/project/django-pagination-py3/
-draft: true
 ---
 
 A port of the classic [ericflo/django-pagination](https://github.com/ericflo/django-pagination)
