@@ -1,4 +1,4 @@
 ---
 title: Projects
-description: Things I have built.
+description: Things I have built / I'm building.
 ---

@@ -1,4 +1,4 @@
 ---
 title: Notes
-description: Short updates.
+description: Quick notes to self.
 ---

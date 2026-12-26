@@ -1,4 +1,4 @@
 ---
 title: Links
-description: Things worth reading, with a note on why.
+description: Bookmarks for blog posts I've enjoyed reading.
 ---
