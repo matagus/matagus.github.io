@@ -1,0 +1,15 @@
+{{- /* Normalized link set for a links entry: params.links, falling back to legacy link_url as a single item. Returns a slice of dicts with url, optional title and note, plus display (host + path, no query or fragment). */ -}}
+{{- $items := slice }}
+{{- range .Params.links }}
+{{- if .url }}{{ $items = $items | append . }}{{ end }}
+{{- end }}
+{{- if and (not $items) .Params.link_url }}
+{{- $items = slice (dict "url" .Params.link_url) }}
+{{- end }}
+{{- $out := slice }}
+{{- range $items }}
+{{- $u := urls.Parse .url }}
+{{- $display := printf "%s%s" $u.Host (strings.TrimSuffix "/" $u.Path) }}
+{{- $out = $out | append (merge . (dict "display" $display)) }}
+{{- end }}
+{{- return $out }}

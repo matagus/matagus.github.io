@@ -35,6 +35,16 @@
   .rrow h3 .rel-project { margin-right: 8px; color: var(--faint); font-size: 0.95rem; font-weight: 650; letter-spacing: 0.02em; }
   .rrow h3 .chip { display: inline-block; vertical-align: middle; font: 600 0.75em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--dim); }
   .rrow h3 a:hover .chip { color: var(--accent); border-color: var(--accent); }
+  /* Link sets: stacked link list on link entries (see layouts/links/page.html). */
+  .link-list { list-style: none; margin: 24px 0; padding: 0; border-top: 1px solid var(--line); }
+  .link-list li { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .link-list li > a { font-weight: 650; color: var(--text); text-decoration: none; }
+  .link-list li > a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: var(--highlight); text-decoration-thickness: 2px; }
+  .link-list .icon { width: 0.9em; height: 0.9em; margin-left: 5px; color: var(--faint); }
+  .link-list a:hover .icon { color: var(--accent); }
+  .link-url { margin-left: 8px; color: var(--faint); font-size: 0.85rem; overflow-wrap: anywhere; }
+  .link-note { margin: 4px 0 0; color: var(--dim); font-size: 0.95rem; max-width: var(--measure); }
+  .link-count { color: var(--faint); }
   {{- if hugo.IsServer }}
   /* Dev-only draft/scheduled markers (see _partials/pub-status.html). */
   :root { --pub-draft: #b03f1d; --pub-future: #9a6700; }

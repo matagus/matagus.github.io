@@ -1,8 +1,11 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
-link_url: ""
+links:
+  - title: ""
+    url: ""
+    note: "" # optional one-liner
 tags: []
 draft: true
 ---
-Why this is worth reading, in a paragraph or two.
+Why these are worth reading, in a paragraph or two.

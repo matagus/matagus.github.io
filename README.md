@@ -38,7 +38,7 @@ The old blog remains in Git history.
 - **Articles** — `hugo new articles/my-post`: reading time and thumbnails.
 - **Series** — add `series: ["Name"]` and `series_order: 1` to articles. Readers get "Part X of Y", prev/next links and a `/series/` page.
 - **Quotes** — `hugo new quotes/author-name`: the quote goes in the body; set `author`, `source_url`, `source_title`.
-- **Links** — `hugo new links/thing`: set `link_url`; the body is your commentary.
+- **Links** — `hugo new links/thing`: add up to 10 `links` (each with `title`, `url` and an optional `note`); the body is your commentary. Legacy entries with a single `link_url` still render.
 - **Notes** — `hugo new notes/quick-update`: short, untitled updates.
 - **Releases** — `hugo new releases/my-project-1-0`: set `project`, `version`, `release_url`; links to the matching Project entry when one exists.
 - **Résumé** — a `content/resume/_index.md` page; prints to A4/PDF.

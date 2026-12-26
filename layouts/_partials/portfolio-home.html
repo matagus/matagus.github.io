@@ -25,7 +25,7 @@
         {{- if eq .Section "quotes" }}
         <p class="abs">&ldquo;{{ .Content | plainify | truncate 160 }}&rdquo; &mdash; {{ .Params.author | default "Unknown" }}{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</p>
         {{- else if eq .Section "links" }}
-        <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
         <p class="abs">{{ .Content | plainify | truncate 160 }}</p>
         {{- else if eq .Section "notes" }}
         <p class="abs">{{ .Content | plainify | truncate 200 }}{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</p>

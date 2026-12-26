@@ -3,9 +3,19 @@
   <p class="crumbs"><a href="{{ "links/" | relURL }}">Links</a></p>
   {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
   <h1>{{ .Title }}</h1>
-  {{- with .Params.link_url }}<p><a class="btn sm" href="{{ . }}">{{ partial "icon.html" "external-link" }} Visit link</a></p>{{ end }}
   <p class="meta icons"><span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "2 January 2006" }}</span></p>
   <div class="prose">{{ .Content }}</div>
+  {{- with partial "link-items.html" . }}
+  <ul class="link-list">
+    {{- range . }}
+    <li>
+      <a href="{{ .url }}">{{ .title | default .display }}{{ partial "icon.html" "external-link" }}</a>
+      {{- if .title }}<span class="link-url">{{ .display }}</span>{{ end }}
+      {{- with .note }}<p class="link-note">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
   {{- with .Params.tags }}<p class="label">Tags</p>{{ partial "tags.html" $ }}{{ end }}
 </article>
 {{ end }}

@@ -3,10 +3,13 @@
   <h1 class="page-title">{{ .Title }}</h1>
   {{- with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
   {{- range .Pages.ByDate.Reverse }}
+  {{- $links := partial "link-items.html" . }}
   <article class="callout{{ partial "pub-status.html" (dict "page" . "mode" "class") }}">
-    <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
     <div class="prose">{{ .Content }}</div>
-    <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a></p>
+    <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a>
+      {{- if gt (len $links) 1 }} &middot; <span class="link-count">{{ len $links }} links</span>
+      {{- else if $links }} &middot; <span class="link-count">{{ (index $links 0).display }}</span>{{ end }}</p>
     {{ partial "tags.html" . }}
   </article>
   {{- end }}
