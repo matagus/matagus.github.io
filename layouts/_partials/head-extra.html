@@ -35,4 +35,29 @@
   .rrow h3 .rel-project { margin-right: 8px; color: var(--faint); font-size: 0.95rem; font-weight: 650; letter-spacing: 0.02em; }
   .rrow h3 .chip { display: inline-block; vertical-align: middle; font: 600 0.75em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--dim); }
   .rrow h3 a:hover .chip { color: var(--accent); border-color: var(--accent); }
+  {{- if hugo.IsServer }}
+  /* Dev-only draft/scheduled markers (see _partials/pub-status.html). */
+  :root { --pub-draft: #b03f1d; --pub-future: #9a6700; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-scheme="light"]) { --pub-draft: #f08a62; --pub-future: #e3b341; }
+  }
+  .pub-badge { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 0 7px; border-radius: 4px; font: 650 0.66rem/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+  .pub-badge.pub-draft { color: var(--pub-draft); border: 1px dashed currentColor; }
+  .pub-badge.pub-future { color: var(--pub-future); border: 1px solid currentColor; }
+  /* Listings: fade unpublished items, restore on hover. */
+  .rrow.is-draft, .card.is-draft, .pcard.is-draft, .callout.is-draft { opacity: 0.72; }
+  .rrow.is-draft:hover, .card.is-draft:hover, .pcard.is-draft:hover, .callout.is-draft:hover { opacity: 1; }
+  .card.is-draft { border-style: dashed; }
+  .callout.is-draft { border-style: dashed; border-left-style: solid; border-left-color: var(--pub-draft); }
+  .rrow.is-future { box-shadow: inset 3px 0 0 var(--pub-future); }
+  .card.is-future { border-color: var(--pub-future); }
+  .callout.is-future { border-left-color: var(--pub-future); }
+  /* Detail-page banner. */
+  .pub-banner { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--wash); font-size: 0.95rem; }
+  .pub-banner.pub-draft { border-style: dashed; border-color: var(--pub-draft); }
+  .pub-banner.pub-future { border-color: var(--pub-future); }
+  .pub-banner.pub-draft strong { color: var(--pub-draft); }
+  .pub-banner.pub-future strong { color: var(--pub-future); }
+  .pub-banner code { font-size: 0.85em; }
+  {{- end }}
 </style>

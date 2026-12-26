@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="container pf-article">
   <p class="crumbs"><a href="{{ "quotes/" | relURL }}">Quotes</a></p>
+  {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
   <div class="prose"><blockquote>{{ .Content }}</blockquote></div>
   <p class="standfirst">&mdash; {{ .Params.author | default "Unknown" }}{{ with .Params.source_title }}, {{ if $.Params.source_url }}<a href="{{ $.Params.source_url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ end }}</p>
   <p class="meta icons"><span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "2 January 2006" }}</span></p>

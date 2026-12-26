@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="container pf-article">
   <p class="crumbs"><a href="{{ "articles/" | relURL }}">Articles</a></p>
+  {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
   <p class="meta icons"><span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "2 January 2006" }}</span><span>{{ partial "icon.html" "clock" }}{{ .ReadingTime }} min read</span></p>

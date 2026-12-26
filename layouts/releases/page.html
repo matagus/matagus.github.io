@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="container pf-article">
   <p class="crumbs"><a href="{{ "releases/" | relURL }}">Releases</a></p>
+  {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
   <h1>{{ .Title }}</h1>
   <p class="meta icons">
     {{- with .Params.version }}<span>{{ partial "icon.html" "tag" }}{{ . }}</span>{{ end }}

@@ -18,24 +18,25 @@
   {{- if $recent }}
   <ul class="rows-list">
     {{- range first 12 $recent.ByDate.Reverse }}
-    <li class="rrow">
+    {{- $cls := partial "pub-status.html" (dict "page" . "mode" "class") }}
+    <li class="rrow{{ $cls }}">
       <span class="when"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006" }}</a><br><small class="kind-{{ .Section | singularize }}">{{ .Section | singularize }}</small></span>
       <div>
         {{- if eq .Section "quotes" }}
-        <p class="abs">&ldquo;{{ .Content | plainify | truncate 160 }}&rdquo; &mdash; {{ .Params.author | default "Unknown" }}</p>
+        <p class="abs">&ldquo;{{ .Content | plainify | truncate 160 }}&rdquo; &mdash; {{ .Params.author | default "Unknown" }}{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</p>
         {{- else if eq .Section "links" }}
-        <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a></h3>
+        <h3><a href="{{ .Params.link_url }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
         <p class="abs">{{ .Content | plainify | truncate 160 }}</p>
         {{- else if eq .Section "notes" }}
-        <p class="abs">{{ .Content | plainify | truncate 200 }}</p>
+        <p class="abs">{{ .Content | plainify | truncate 200 }}{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</p>
         {{- else if eq .Section "releases" }}
         {{- $version := .Params.version | default "" }}
         {{- $rest := strings.TrimPrefix (.Params.project | default "") .Title | strings.TrimSpace }}
         {{- $rest = strings.TrimPrefix $version $rest | strings.TrimSpace }}
-        <h3><a href="{{ .RelPermalink }}">{{ with .Params.project }}<span class="rel-project">{{ . }}</span>{{ end }}{{ with $version }}<span class="chip">{{ . }}</span>{{ end }}{{ with $rest }} {{ . }}{{ end }}</a></h3>
+        <h3><a href="{{ .RelPermalink }}">{{ with .Params.project }}<span class="rel-project">{{ . }}</span>{{ end }}{{ with $version }}<span class="chip">{{ . }}</span>{{ end }}{{ with $rest }} {{ . }}{{ end }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
         <p class="abs">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
         {{- else }}
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</h3>
         <p class="abs">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
         {{- end }}
       </div>

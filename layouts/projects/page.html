@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="container pf-article">
   <p class="crumbs"><a href="{{ "projects/" | relURL }}">Projects</a> / {{ .Title }}</p>
+  {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
   <dl class="facts">

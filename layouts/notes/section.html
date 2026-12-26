@@ -3,9 +3,9 @@
   <h1 class="page-title">{{ .Title }}</h1>
   {{- with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
   {{- range .Pages.ByDate.Reverse }}
-  <article class="callout">
+  <article class="callout{{ partial "pub-status.html" (dict "page" . "mode" "class") }}">
     <div class="prose">{{ .Content }}</div>
-    <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006, 15:04" }}</a></p>
+    <p class="meta"><a href="{{ .RelPermalink }}">{{ .Date.Format "2 Jan 2006, 15:04" }}</a>{{ partial "pub-status.html" (dict "page" . "mode" "badge") }}</p>
     {{ partial "tags.html" . }}
   </article>
   {{- end }}

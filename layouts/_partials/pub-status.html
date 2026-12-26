@@ -1,0 +1,36 @@
+{{- /*
+  Dev-only markers for unpublished content, shown by `hugo serve` with
+  --buildDrafts / --buildFuture. Never rendered in production builds.
+
+  Usage (always pass a dict):
+    badge  -> inline pill for listings:
+              {{ partial "pub-status.html" (dict "page" . "mode" "badge") }}
+    banner -> strip for detail pages:
+              {{ partial "pub-status.html" (dict "page" . "mode" "banner") }}
+    class  -> returns " is-draft" / " is-future" / "" for class attributes:
+              {{ $cls := partial "pub-status.html" (dict "page" . "mode" "class") }}
+
+  Draft wins over scheduled when both apply. Styles live in head-extra.html.
+*/ -}}
+{{- $p := .page -}}
+{{- $status := "" -}}
+{{- if hugo.IsServer -}}
+  {{- if $p.Draft -}}
+    {{- $status = "draft" -}}
+  {{- else if gt $p.PublishDate now -}}
+    {{- $status = "future" -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq .mode "class" -}}
+  {{- return (cond (ne $status "") (printf " is-%s" $status) "") -}}
+{{- end -}}
+{{- with $status -}}
+  {{- if eq $.mode "banner" -}}
+<div class="pub-banner pub-{{ . }}" role="status">
+  {{- if eq . "draft" }}<strong>Draft</strong> &mdash; not published. Shown only because <code>--buildDrafts</code> is on.
+  {{- else }}<strong>Scheduled</strong> &mdash; publishes {{ $p.PublishDate.Format "2 January 2006, 15:04" }}. Shown only because <code>--buildFuture</code> is on.{{ end }}
+</div>
+  {{- else -}}
+<span class="pub-badge pub-{{ . }}"{{ if eq . "future" }} title="Publishes {{ $p.PublishDate.Format "2 Jan 2006" }}"{{ end }}>{{ cond (eq . "draft") "Draft" "Scheduled" }}</span>
+  {{- end -}}
+{{- end -}}
