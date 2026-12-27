@@ -13,7 +13,6 @@ links:
     url: https://github.com/matagus/django-admin-contexts
   - label: PyPI
     url: https://pypi.org/project/django-admin-contexts/
-draft: true
 ---
 
 Big Django projects have big admins: dozens of apps, hundreds of models,
