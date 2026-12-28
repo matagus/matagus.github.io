@@ -15,7 +15,6 @@ links:
     url: https://pypi.org/project/quickup
   - label: Docs
     url: https://quickup.readthedocs.io/
-draft: true
 ---
 
 [ClickUp](https://clickup.com/) without leaving the terminal. `quickup`
