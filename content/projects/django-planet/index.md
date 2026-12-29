@@ -20,7 +20,6 @@ links:
     url: https://django-planet.matagus.dev/
 related:
   - releases/django-planet-1-4-0
-draft: true
 ---
 
 django-planet is a reusable Django app for building "planet" sites: feed
