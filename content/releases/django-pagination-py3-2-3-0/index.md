@@ -5,7 +5,6 @@ project: "django-pagination-py3"
 version: "v2.3.0"
 release_url: "https://github.com/matagus/django-pagination-py3/releases/tag/v2.3.0"
 tags: ["django", "python", "open-source"]
-draft: true
 ---
 
 [django-pagination-py3](https://github.com/matagus/django-pagination-py3)
