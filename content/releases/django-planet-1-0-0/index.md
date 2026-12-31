@@ -5,7 +5,6 @@ project: "django-planet"
 version: "v1.0.0"
 release_url: "https://github.com/matagus/django-planet/releases/tag/v1.0.0"
 tags: ["django", "python", "open-source"]
-draft: true
 ---
 
 [django-planet](https://github.com/matagus/django-planet) 1.0.0 is the
