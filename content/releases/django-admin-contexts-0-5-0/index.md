@@ -5,7 +5,6 @@ project: "django-admin-contexts"
 version: "v0.5.0"
 release_url: "https://github.com/matagus/django-admin-contexts/releases/tag/v0.5.0"
 tags: ["django", "python", "open-source"]
-draft: true
 ---
 
 A maintenance release for [django-admin-contexts](https://github.com/matagus/django-admin-contexts):
