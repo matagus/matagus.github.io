@@ -1,3 +1,8 @@
+{{- /* GA4: only in production builds, so `hugo server` traffic is not counted. */ -}}
+{{- if hugo.IsProduction }}
+{{ template "_internal/google_analytics.html" . }}
+{{- end }}
+
 {{- range .AlternativeOutputFormats }}
 {{- if eq .MediaType.Type "application/rss+xml" }}
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">

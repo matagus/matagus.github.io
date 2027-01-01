@@ -47,6 +47,11 @@ enableRobotsTXT = true
   changefreq = 'weekly'
   priority = 0.5
 
+# GA4 property; rendered by _internal/google_analytics.html via
+# layouts/_partials/head-extra.html (production builds only).
+[services.googleAnalytics]
+  ID = 'G-WBQ4L17KTE'
+
 [params]
   description = 'My projects, research and writing.'
   owner = 'matagus'
